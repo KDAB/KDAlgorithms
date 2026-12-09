@@ -28,8 +28,6 @@ jobs:
           - cpp20
           - cpp23
         config:
-          - qt_version: 5.15.2
-            macos_architectures: "x86_64"
           - qt_version: 6.6.2
             macos_architectures: "x86_64;arm64"
           - qt_version: 6.9.*
