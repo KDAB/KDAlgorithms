@@ -32,6 +32,24 @@ jobs:
             macos_architectures: "x86_64"
           - qt_version: 6.6.2
             macos_architectures: "x86_64;arm64"
+          - qt_version: 6.9.*
+            macos_architectures: "x86_64;arm64"
+
+        exclude:
+          # ld: framework 'AGL' not found (QTBUG-137687), fixed in Qt 6.9.2
+          - os: macos-latest
+            config:
+              qt_version: 6.6.2
+              macos_architectures: "x86_64;arm64"
+          # 6.9 is only here to cover macOS, the others build 6.6.2
+          - os: ubuntu-latest
+            config:
+              qt_version: 6.9.*
+              macos_architectures: "x86_64;arm64"
+          - os: windows-latest
+            config:
+              qt_version: 6.9.*
+              macos_architectures: "x86_64;arm64"
 
     steps:
       - name: Install Qt with options and default aqtversion
